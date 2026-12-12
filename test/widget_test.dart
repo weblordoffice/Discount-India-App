@@ -12,7 +12,7 @@ void main() {
 
   tearDown(Get.reset);
 
-  testWidgets('Splash navigates smoothly to Choose Your Role on mobile', (
+  testWidgets('Splash -> Choose Role -> Customer Onboarding -> Login -> Home', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -22,15 +22,57 @@ void main() {
     await tester.pumpWidget(const DiscountApp());
 
     expect(find.text('Discount App'), findsOneWidget);
-    expect(find.text('Loading your savings...'), findsOneWidget);
-
     await tester.pump(const Duration(milliseconds: 2700));
     await tester.pumpAndSettle();
 
     expect(find.text('Choose Your Role'), findsOneWidget);
-    expect(find.text('Continue as\nCustomer'), findsOneWidget);
-    expect(find.text('Continue as\nMerchant'), findsOneWidget);
-    expect(find.text('Login as Admin'), findsOneWidget);
+
+    // Tap Customer card, then tap Continue as Customer -> Onboarding
+    await tester.tap(find.text('Customer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue as Customer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get Started'), findsOneWidget);
+
+    // Tap Get Started -> Login
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome Back!'), findsOneWidget);
+
+    // Tap Continue with Google -> Customer Home
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+    expect(find.text('Popular Deals'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Choose Role -> Merchant Login -> OTP -> Dashboard Home', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(const DiscountApp());
+    await tester.pump(const Duration(milliseconds: 2700));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Merchant'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue as Merchant'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Login to your merchant account'), findsOneWidget);
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('OTP Verification'), findsOneWidget);
+    await tester.tap(find.text('Verify'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hello, Rahul Kumar'), findsOneWidget);
+    expect(find.text('Create Bill'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('No overflow on compact phone (320x568)', (

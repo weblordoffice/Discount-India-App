@@ -1,32 +1,44 @@
 import 'package:get/get.dart';
 
+import '../../core/routes/app_routes.dart';
 import '../../core/utils/custom_snackbar.dart';
 
-/// Handles role selection actions on the Choose Your Role screen.
+/// Available roles on the Choose Your Role screen.
+enum UserRole { customer, merchant }
+
+/// Handles role selection on the Choose Your Role screen.
+///
+/// Tapping a card only selects (highlights) it.
+/// The Continue button confirms the selected role.
 class ChooseRoleController extends GetxController {
-  final RxString selectedRole = ''.obs;
+  final Rxn<UserRole> selectedRole = Rxn<UserRole>();
 
-  void selectCustomer() {
-    selectedRole.value = 'customer';
-    CustomSnackbar.info(
-      'Continuing as Customer — Shop, Compare & Earn Cashback.',
-      title: 'Customer Selected',
-    );
+  bool get hasSelection => selectedRole.value != null;
+
+  bool isSelected(UserRole role) => selectedRole.value == role;
+
+  void selectRole(UserRole role) {
+    selectedRole.value = role;
   }
 
-  void selectMerchant() {
-    selectedRole.value = 'merchant';
-    CustomSnackbar.success(
-      'Continuing as Merchant — Manage Your Store & Grow Business.',
-      title: 'Merchant Selected',
-    );
-  }
+  void continueWithRole() {
+    final role = selectedRole.value;
 
-  void loginAsAdmin() {
-    selectedRole.value = 'admin';
-    CustomSnackbar.warning(
-      'Admin login portal will open next.',
-      title: 'Admin Login',
-    );
+    if (role == null) {
+      CustomSnackbar.warning(
+        'Choose Customer or Merchant to continue.',
+        title: 'Select a role',
+      );
+      return;
+    }
+
+    switch (role) {
+      case UserRole.customer:
+        Get.toNamed(AppRoutes.customerOnboarding);
+        break;
+      case UserRole.merchant:
+        Get.toNamed(AppRoutes.merchantLogin);
+        break;
+    }
   }
 }
