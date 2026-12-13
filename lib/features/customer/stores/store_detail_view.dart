@@ -43,7 +43,7 @@ class StoreDetailView extends StatelessWidget {
                           colors: [
                             store.accentColor,
                             store.accentColor.withValues(alpha: 0.75),
-                            const Color(0xFF0F172A),
+                            AppColors.textPrimary,
                           ],
                         ),
                       ),
@@ -143,7 +143,7 @@ class StoreDetailView extends StatelessWidget {
                           Text(
                             '${store.rating.toStringAsFixed(1)} (${store.reviewsCount})',
                             style: TextStyle(
-                              fontSize: r.sp(13.5),
+                              fontSize: r.sp(14),
                               fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
                             ),
@@ -158,7 +158,7 @@ class StoreDetailView extends StatelessWidget {
                           Text(
                             store.distance,
                             style: TextStyle(
-                              fontSize: r.sp(13.5),
+                              fontSize: r.sp(14),
                               color: AppColors.textSecondary,
                             ),
                           ),
@@ -183,7 +183,7 @@ class StoreDetailView extends StatelessWidget {
                           vertical: 16,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDCFCE7),
+                          color: AppColors.successSoft,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: AppColors.merchantBorder.withValues(
@@ -237,7 +237,7 @@ class StoreDetailView extends StatelessWidget {
                                 child: Text(
                                   tag,
                                   style: TextStyle(
-                                    fontSize: r.sp(12.5),
+                                    fontSize: r.sp(13),
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.textPrimary,
                                   ),
@@ -302,7 +302,7 @@ class _InfoLine extends StatelessWidget {
           child: Text(
             text,
             style: const TextStyle(
-              fontSize: 13.5,
+              fontSize: 14,
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w500,
             ),

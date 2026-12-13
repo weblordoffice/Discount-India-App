@@ -16,8 +16,8 @@ class CustomButton extends StatefulWidget {
     this.isDisabled = false,
     this.leadingIcon,
     this.trailingIcon,
-    this.height = 54,
-    this.borderRadius = 16,
+    this.height = 52,
+    this.borderRadius = 14,
     this.backgroundColor,
     this.foregroundColor,
     this.borderColor,
@@ -99,18 +99,12 @@ class _CustomButtonState extends State<CustomButton> {
             boxShadow: isPrimary
                 ? [
                     BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.28),
-                      blurRadius: 16,
-                      offset: const Offset(0, 8),
+                      color: AppColors.primary.withValues(alpha: 0.22),
+                      blurRadius: 14,
+                      offset: const Offset(0, 6),
                     ),
                   ]
-                : [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.04),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                : null,
           ),
           child: Material(
             color: Colors.transparent,

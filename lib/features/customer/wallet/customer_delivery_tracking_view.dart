@@ -148,7 +148,7 @@ class CustomerDeliveryTrackingView extends StatelessWidget {
                       Text(
                         'Arriving in 20 min',
                         style: TextStyle(
-                          fontSize: r.sp(13.5),
+                          fontSize: r.sp(14),
                           fontWeight: FontWeight.w600,
                           color: AppColors.primary,
                         ),
@@ -163,7 +163,7 @@ class CustomerDeliveryTrackingView extends StatelessWidget {
                   height: r.h(135),
                   decoration: BoxDecoration(
                     color: const Color(0xFFEFF4FA),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: const CustomPaint(painter: _TrackingRoutePainter()),
@@ -196,7 +196,7 @@ class CustomerDeliveryTrackingView extends StatelessWidget {
                             Text(
                               'Delivery Partner',
                               style: TextStyle(
-                                fontSize: 11.5,
+                                fontSize: 12,
                                 color: AppColors.textMuted,
                               ),
                             ),
@@ -254,14 +254,14 @@ class CustomerDeliveryTrackingView extends StatelessWidget {
                           Text(
                             'Tracking ID',
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: AppColors.textMuted,
                             ),
                           ),
                           Text(
                             '#DLV123456',
                             style: TextStyle(
-                              fontSize: 14.5,
+                              fontSize: 15,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
                             ),

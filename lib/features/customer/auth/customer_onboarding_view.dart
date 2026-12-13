@@ -229,7 +229,7 @@ class _OnboardingHeroCard extends StatelessWidget {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF16A34A).withValues(alpha: 0.34),
+                      color: AppColors.success.withValues(alpha: 0.34),
                       blurRadius: 20,
                       offset: const Offset(0, 10),
                     ),
@@ -259,7 +259,7 @@ class _OnboardingHeroCard extends StatelessWidget {
                     Text(
                       'Cashback',
                       style: TextStyle(
-                        fontSize: r.sp(12.5),
+                        fontSize: r.sp(13),
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),

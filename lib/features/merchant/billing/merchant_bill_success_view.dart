@@ -61,7 +61,7 @@ class MerchantBillSuccessView extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     decoration: BoxDecoration(
                       color: AppColors.merchantCardStart,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.merchantBorder),
                     ),
                     child: Column(
@@ -69,7 +69,7 @@ class MerchantBillSuccessView extends StatelessWidget {
                         const Text(
                           'Bill Amount',
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 14,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -166,7 +166,7 @@ class _InfoPillCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 13,
                   color: AppColors.textSecondary,
                 ),
               ),

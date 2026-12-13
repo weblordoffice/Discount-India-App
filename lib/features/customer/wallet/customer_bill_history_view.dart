@@ -117,7 +117,7 @@ class CustomerBillHistoryView extends GetView<CustomerMainController> {
                                 width: 46,
                                 height: 46,
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEFF5FF),
+                                  color: AppColors.primarySoft,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Icon(
@@ -136,7 +136,7 @@ class CustomerBillHistoryView extends GetView<CustomerMainController> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        fontSize: r.sp(14.5),
+                                        fontSize: r.sp(15),
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.textPrimary,
                                       ),
@@ -145,7 +145,7 @@ class CustomerBillHistoryView extends GetView<CustomerMainController> {
                                     Text(
                                       '₹${bill.amount} • ${bill.date}',
                                       style: TextStyle(
-                                        fontSize: r.sp(12.5),
+                                        fontSize: r.sp(13),
                                         color: AppColors.textSecondary,
                                       ),
                                     ),
@@ -162,14 +162,14 @@ class CustomerBillHistoryView extends GetView<CustomerMainController> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: isPaid
-                                          ? const Color(0xFFDCFCE7)
-                                          : const Color(0xFFFEF3C7),
+                                          ? AppColors.successSoft
+                                          : AppColors.warningSoft,
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
                                       bill.status,
                                       style: TextStyle(
-                                        fontSize: 11.5,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w700,
                                         color: isPaid
                                             ? AppColors.merchantGreen
@@ -181,7 +181,7 @@ class CustomerBillHistoryView extends GetView<CustomerMainController> {
                                   const Text(
                                     'View',
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.primary,
                                     ),

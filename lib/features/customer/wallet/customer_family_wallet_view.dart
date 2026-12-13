@@ -44,7 +44,7 @@ class CustomerFamilyWalletView extends GetView<CustomerMainController> {
                         AppColors.customerCardEnd,
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Column(
                     children: [
@@ -75,7 +75,7 @@ class CustomerFamilyWalletView extends GetView<CustomerMainController> {
                         'Add family members and\nmanage shared wallet',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: r.sp(13.5),
+                          fontSize: r.sp(14),
                           color: AppColors.textSecondary,
                           height: 1.4,
                         ),
@@ -160,7 +160,7 @@ class CustomerFamilyWalletView extends GetView<CustomerMainController> {
                                       Text(
                                         member.name,
                                         style: const TextStyle(
-                                          fontSize: 14.5,
+                                          fontSize: 15,
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.textPrimary,
                                         ),
@@ -169,7 +169,7 @@ class CustomerFamilyWalletView extends GetView<CustomerMainController> {
                                       Text(
                                         member.phone,
                                         style: const TextStyle(
-                                          fontSize: 12.5,
+                                          fontSize: 13,
                                           color: AppColors.textSecondary,
                                         ),
                                       ),
@@ -182,13 +182,13 @@ class CustomerFamilyWalletView extends GetView<CustomerMainController> {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFDCFCE7),
+                                    color: AppColors.successSoft,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
                                     member.status,
                                     style: const TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.merchantGreen,
                                     ),

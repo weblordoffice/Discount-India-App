@@ -96,7 +96,7 @@ class _MerchantBarcodeScanViewState extends State<MerchantBarcodeScanView> {
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: const Color(0xFF4ADE80),
                             width: 3,
@@ -147,7 +147,7 @@ class _MerchantBarcodeScanViewState extends State<MerchantBarcodeScanView> {
                               width: 52,
                               height: 52,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF5FF),
+                                color: AppColors.primarySoft,
                                 borderRadius: BorderRadius.circular(14),
                               ),
                               child: Icon(
@@ -173,7 +173,7 @@ class _MerchantBarcodeScanViewState extends State<MerchantBarcodeScanView> {
                                   Text(
                                     'Current Price: ₹${_product.price}',
                                     style: TextStyle(
-                                      fontSize: r.sp(13.5),
+                                      fontSize: r.sp(14),
                                       color: AppColors.textSecondary,
                                     ),
                                   ),
@@ -229,7 +229,7 @@ class _BarcodePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF0F172A);
+    final paint = Paint()..color = AppColors.textPrimary;
     const widths = [3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 2, 1, 3, 1, 2, 3, 1, 4];
     final totalUnits = widths.fold<int>(0, (a, b) => a + b + 1);
     final unitW = size.width / totalUnits;

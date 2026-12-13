@@ -111,7 +111,7 @@ class CustomerRegisterView extends GetView<CustomerRegisterController> {
                     Text(
                       'Location',
                       style: TextStyle(
-                        fontSize: r.sp(13.5),
+                        fontSize: r.sp(14),
                         fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),
@@ -153,7 +153,7 @@ class CustomerRegisterView extends GetView<CustomerRegisterController> {
                                             loc,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
-                                              fontSize: 14.5,
+                                              fontSize: 15,
                                               fontWeight: FontWeight.w500,
                                               color: AppColors.textPrimary,
                                             ),

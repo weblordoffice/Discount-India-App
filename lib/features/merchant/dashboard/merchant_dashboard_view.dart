@@ -117,7 +117,7 @@ class _MerchantNavItem extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontSize: 11.5,
+                fontSize: 12,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: color,
               ),
@@ -184,14 +184,14 @@ class _MerchantHomeTab extends GetView<MerchantController> {
                     Text(
                       'Hello, Rahul Kumar',
                       style: TextStyle(
-                        fontSize: 16.5,
+                        fontSize: 17,
                         fontWeight: FontWeight.w800,
                         color: Colors.white,
                       ),
                     ),
                     Text(
                       'Merchant ID: #MS1234',
-                      style: TextStyle(fontSize: 12.5, color: Colors.white70),
+                      style: TextStyle(fontSize: 13, color: Colors.white70),
                     ),
                   ],
                 ),
@@ -218,7 +218,7 @@ class _MerchantHomeTab extends GetView<MerchantController> {
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Row(
@@ -401,7 +401,7 @@ class _MerchantHomeTab extends GetView<MerchantController> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.textPrimary,
                                     ),
@@ -461,7 +461,7 @@ class _MiniKpiCard extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              fontSize: 15.5,
+              fontSize: 16,
               fontWeight: FontWeight.w800,
               color: AppColors.textPrimary,
             ),
@@ -503,7 +503,7 @@ class _QuickActionBtn extends StatelessWidget {
               label,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
@@ -769,7 +769,7 @@ class _MerchantProfileTab extends StatelessWidget {
                                   Text(
                                     item.$1,
                                     style: const TextStyle(
-                                      fontSize: 14.5,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.textPrimary,
                                     ),
@@ -823,7 +823,7 @@ class _MerchantProfileTab extends StatelessWidget {
                               Text(
                                 'About Discount App',
                                 style: TextStyle(
-                                  fontSize: 14.5,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.textPrimary,
                                 ),

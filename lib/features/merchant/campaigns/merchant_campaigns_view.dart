@@ -106,7 +106,7 @@ class MerchantCampaignsView extends GetView<MerchantController> {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.border),
                         ),
                         child: Column(
@@ -160,14 +160,14 @@ class MerchantCampaignsView extends GetView<MerchantController> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: isActive
-                                        ? const Color(0xFFDCFCE7)
+                                        ? AppColors.successSoft
                                         : AppColors.surfaceSubtle,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
                                     ad.status,
                                     style: TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: isActive
                                           ? AppColors.merchantGreen
@@ -244,7 +244,7 @@ class _MetricCol extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 11.5,
+            fontSize: 12,
             color: AppColors.textSecondary,
           ),
         ),

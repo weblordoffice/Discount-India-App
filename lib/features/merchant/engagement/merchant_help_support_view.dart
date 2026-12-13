@@ -155,7 +155,7 @@ class MerchantHelpSupportView extends StatelessWidget {
                                   Text(
                                     title,
                                     style: TextStyle(
-                                      fontSize: r.sp(14.5),
+                                      fontSize: r.sp(15),
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.textPrimary,
                                     ),
@@ -187,7 +187,7 @@ class MerchantHelpSupportView extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: AppColors.merchantCardStart,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppColors.merchantBorder),
                   ),
                   child: Row(
@@ -205,7 +205,7 @@ class MerchantHelpSupportView extends StatelessWidget {
                           const Text(
                             'Customer Care',
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: AppColors.textSecondary,
                             ),
@@ -221,7 +221,7 @@ class MerchantHelpSupportView extends StatelessWidget {
                           const Text(
                             '(Mon – Sat, 9 AM – 9 PM)',
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: AppColors.textSecondary,
                             ),
                           ),

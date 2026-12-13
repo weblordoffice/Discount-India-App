@@ -112,7 +112,7 @@ class CustomerAffiliateDealsView extends StatelessWidget {
                               child: const Text(
                                 'Shop Now →',
                                 style: TextStyle(
-                                  fontSize: 12.5,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -154,7 +154,7 @@ class CustomerAffiliateDealsView extends StatelessWidget {
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Row(
@@ -185,7 +185,7 @@ class CustomerAffiliateDealsView extends StatelessWidget {
                                 Text(
                                   brand,
                                   style: const TextStyle(
-                                    fontSize: 12.5,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.textSecondary,
                                   ),
@@ -201,7 +201,7 @@ class CustomerAffiliateDealsView extends StatelessWidget {
                                 Text(
                                   '$sub • Valid till: 31 Dec 2026',
                                   style: const TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     color: AppColors.textMuted,
                                   ),
                                 ),
@@ -217,7 +217,7 @@ class CustomerAffiliateDealsView extends StatelessWidget {
                                   vertical: 3,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEFF5FF),
+                                  color: AppColors.primarySoft,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
@@ -251,7 +251,7 @@ class CustomerAffiliateDealsView extends StatelessWidget {
                                   child: const Text(
                                     'Shop Now',
                                     style: TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),

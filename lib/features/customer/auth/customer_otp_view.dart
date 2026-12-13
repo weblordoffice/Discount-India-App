@@ -56,7 +56,7 @@ class CustomerOtpView extends GetView<CustomerOtpController> {
                     'Enter the 6-digit code sent to\n${controller.target}',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: r.sp(14.5),
+                      fontSize: r.sp(15),
                       color: AppColors.textSecondary,
                       height: 1.45,
                     ),
@@ -76,7 +76,7 @@ class CustomerOtpView extends GetView<CustomerOtpController> {
                         child: RichText(
                           text: TextSpan(
                             style: TextStyle(
-                              fontSize: r.sp(13.5),
+                              fontSize: r.sp(14),
                               color: AppColors.textSecondary,
                               fontWeight: FontWeight.w500,
                             ),
@@ -135,7 +135,7 @@ class _OtpHeaderBadge extends StatelessWidget {
             width: size,
             height: size,
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF5FF),
+              color: AppColors.primarySoft,
               borderRadius: BorderRadius.circular(24),
             ),
             child: Icon(

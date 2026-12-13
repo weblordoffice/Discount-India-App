@@ -125,7 +125,7 @@ class StoreQrView extends StatelessWidget {
                     RichText(
                       text: TextSpan(
                         style: TextStyle(
-                          fontSize: r.sp(14.5),
+                          fontSize: r.sp(15),
                           color: Colors.white.withValues(alpha: 0.85),
                           fontWeight: FontWeight.w500,
                         ),

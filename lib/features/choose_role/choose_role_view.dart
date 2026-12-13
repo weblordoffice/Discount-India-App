@@ -184,7 +184,7 @@ class _AnimatedRoleBodyState extends State<_AnimatedRoleBody>
                 height: r.w(56),
                 decoration: BoxDecoration(
                   color: _customerPalette.main,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
                       color: _customerPalette.main.withValues(alpha: 0.25),
@@ -215,7 +215,7 @@ class _AnimatedRoleBodyState extends State<_AnimatedRoleBody>
                 'Select how you want to continue',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: r.sp(14.5),
+                  fontSize: r.sp(15),
                   fontWeight: FontWeight.w400,
                   color: AppColors.textSecondary,
                 ),
@@ -420,7 +420,7 @@ class _RoleOptionCardState extends State<_RoleOptionCard> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: r.sp(12.5),
+                              fontSize: r.sp(13),
                               fontWeight: FontWeight.w500,
                               color: AppColors.textSecondary,
                             ),

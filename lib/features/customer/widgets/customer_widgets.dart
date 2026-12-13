@@ -201,7 +201,7 @@ class StoreQrCodePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF0F172A);
+    final paint = Paint()..color = AppColors.textPrimary;
     const grid = 21;
     final cell = size.width / grid;
 

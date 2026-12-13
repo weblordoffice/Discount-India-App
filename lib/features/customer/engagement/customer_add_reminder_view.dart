@@ -49,7 +49,7 @@ class _CustomerAddReminderViewState extends State<CustomerAddReminderView> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: AppColors.scaffoldBg,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: Row(
@@ -58,7 +58,7 @@ class _CustomerAddReminderViewState extends State<CustomerAddReminderView> {
                         width: 68,
                         height: 68,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFF5FF),
+                          color: AppColors.primarySoft,
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: const Icon(
@@ -131,7 +131,7 @@ class _CustomerAddReminderViewState extends State<CustomerAddReminderView> {
                 Text(
                   'Quantity Threshold',
                   style: TextStyle(
-                    fontSize: r.sp(14.5),
+                    fontSize: r.sp(15),
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -181,7 +181,7 @@ class _CustomerAddReminderViewState extends State<CustomerAddReminderView> {
                 Text(
                   'Remind Me',
                   style: TextStyle(
-                    fontSize: r.sp(14.5),
+                    fontSize: r.sp(15),
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -232,7 +232,7 @@ class _CustomerAddReminderViewState extends State<CustomerAddReminderView> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF5FF),
+                    color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(
@@ -247,7 +247,7 @@ class _CustomerAddReminderViewState extends State<CustomerAddReminderView> {
                         child: Text(
                           'You will get a reminder when quantity falls below $_threshold.',
                           style: const TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: AppColors.primaryDark,
                           ),
@@ -302,7 +302,7 @@ class _StepperBtn extends StatelessWidget {
         width: 32,
         height: 32,
         decoration: BoxDecoration(
-          color: const Color(0xFFEFF5FF),
+          color: AppColors.primarySoft,
           shape: BoxShape.circle,
         ),
         child: Icon(icon, color: AppColors.primary, size: 18),

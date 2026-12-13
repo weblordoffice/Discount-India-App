@@ -80,7 +80,7 @@ class CustomerRemindersView extends GetView<CustomerMainController> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 12.5,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: selected
                                         ? Colors.white
@@ -114,7 +114,7 @@ class CustomerRemindersView extends GetView<CustomerMainController> {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
@@ -123,7 +123,7 @@ class CustomerRemindersView extends GetView<CustomerMainController> {
                               width: 52,
                               height: 52,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF5FF),
+                                color: AppColors.primarySoft,
                                 borderRadius: BorderRadius.circular(14),
                               ),
                               child: const Icon(
@@ -157,7 +157,7 @@ class CustomerRemindersView extends GetView<CustomerMainController> {
                                   Text(
                                     rem.dateText,
                                     style: const TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       color: AppColors.textMuted,
                                     ),
                                   ),
@@ -180,7 +180,7 @@ class CustomerRemindersView extends GetView<CustomerMainController> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: rem.isActive
-                                        ? const Color(0xFFDCFCE7)
+                                        ? AppColors.successSoft
                                         : AppColors.surfaceSubtle,
                                     borderRadius: BorderRadius.circular(8),
                                   ),

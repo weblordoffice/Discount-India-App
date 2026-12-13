@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../core/routes/app_routes.dart';
@@ -109,19 +110,31 @@ class _NavItem extends StatelessWidget {
     final color = selected ? AppColors.primary : AppColors.textMuted;
 
     return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      borderRadius: BorderRadius.circular(16),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color, size: 24),
-            const SizedBox(height: 3),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+              decoration: BoxDecoration(
+                color: selected ? AppColors.primarySoft : Colors.transparent,
+                borderRadius: BorderRadius.circular(100),
+              ),
+              child: Icon(icon, color: color, size: 24),
+            ),
+            const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
-                fontSize: 11.5,
+                fontSize: 12,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: color,
               ),
@@ -265,7 +278,7 @@ class _ProfileTabView extends GetView<CustomerMainController> {
                               onPressed: () =>
                                   Get.toNamed(AppRoutes.customerRegister),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFEFF5FF),
+                                backgroundColor: AppColors.primarySoft,
                                 foregroundColor: AppColors.primary,
                                 elevation: 0,
                                 padding: const EdgeInsets.symmetric(
@@ -301,7 +314,7 @@ class _ProfileTabView extends GetView<CustomerMainController> {
                         AppColors.customerCardEnd,
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: AppColors.customerBorder.withValues(alpha: 0.45),
                     ),
@@ -352,13 +365,13 @@ class _ProfileTabView extends GetView<CustomerMainController> {
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(16),
                           ),
                         ),
                         child: const Text(
                           'Add Money',
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

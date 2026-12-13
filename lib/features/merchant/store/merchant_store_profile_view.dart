@@ -112,7 +112,7 @@ class MerchantStoreProfileView extends StatelessWidget {
                     Text(
                       '4.5 (1.2k reviews)',
                       style: TextStyle(
-                        fontSize: r.sp(13.5),
+                        fontSize: r.sp(14),
                         fontWeight: FontWeight.w600,
                         color: AppColors.textSecondary,
                       ),
@@ -166,7 +166,7 @@ class MerchantStoreProfileView extends StatelessWidget {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFDCFCE7),
+                              color: AppColors.successSoft,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Text(
@@ -184,7 +184,7 @@ class MerchantStoreProfileView extends StatelessWidget {
                       Text(
                         'Mon – Sun',
                         style: TextStyle(
-                          fontSize: r.sp(13.5),
+                          fontSize: r.sp(14),
                           fontWeight: FontWeight.w600,
                           color: AppColors.textSecondary,
                         ),
@@ -193,7 +193,7 @@ class MerchantStoreProfileView extends StatelessWidget {
                       Text(
                         '8:00 AM – 11:00 PM',
                         style: TextStyle(
-                          fontSize: r.sp(14.5),
+                          fontSize: r.sp(15),
                           fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary,
                         ),
@@ -237,7 +237,7 @@ class _DetailRow extends StatelessWidget {
           child: Text(
             text,
             style: const TextStyle(
-              fontSize: 13.5,
+              fontSize: 14,
               color: AppColors.textSecondary,
               height: 1.4,
             ),

@@ -82,7 +82,7 @@ class _MerchantCreateBillViewState extends State<MerchantCreateBillView> {
                                             e,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
-                                              fontSize: 13.5,
+                                              fontSize: 14,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -266,7 +266,7 @@ class _BillProductCard extends StatelessWidget {
                 Text(
                   '₹$price',
                   style: const TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.merchantGreen,
                   ),

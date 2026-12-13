@@ -149,7 +149,7 @@ class MerchantInventoryView extends GetView<MerchantController> {
                                     Text(
                                       item.name,
                                       style: TextStyle(
-                                        fontSize: r.sp(14.5),
+                                        fontSize: r.sp(15),
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.textPrimary,
                                       ),
@@ -158,7 +158,7 @@ class MerchantInventoryView extends GetView<MerchantController> {
                                     Text(
                                       'Stock: ${item.stock}',
                                       style: TextStyle(
-                                        fontSize: r.sp(12.5),
+                                        fontSize: r.sp(13),
                                         fontWeight: FontWeight.w600,
                                         color: AppColors.merchantGreen,
                                       ),

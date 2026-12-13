@@ -210,7 +210,7 @@ class _StoreListCard extends StatelessWidget {
                       Text(
                         store.distance,
                         style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: AppColors.textSecondary,
                           fontWeight: FontWeight.w500,
                         ),
@@ -225,7 +225,7 @@ class _StoreListCard extends StatelessWidget {
                       Text(
                         store.rating.toStringAsFixed(1),
                         style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textPrimary,
                         ),
@@ -237,7 +237,7 @@ class _StoreListCard extends StatelessWidget {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDCFCE7),
+                          color: AppColors.successSoft,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(

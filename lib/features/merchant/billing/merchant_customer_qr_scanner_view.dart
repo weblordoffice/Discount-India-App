@@ -64,7 +64,7 @@ class MerchantCustomerQrScannerView extends StatelessWidget {
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                           color: const Color(0xFF4ADE80),
                           width: 3,
@@ -101,7 +101,7 @@ class MerchantCustomerQrScannerView extends StatelessWidget {
                 'Scan Customer QR\nfor Billing & Cashback',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: r.sp(14.5),
+                  fontSize: r.sp(15),
                   color: Colors.white.withValues(alpha: 0.88),
                   fontWeight: FontWeight.w600,
                   height: 1.4,

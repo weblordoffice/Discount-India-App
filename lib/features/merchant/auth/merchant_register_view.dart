@@ -46,7 +46,7 @@ class _MerchantRegisterViewState extends State<MerchantRegisterView> {
                     height: 76,
                     decoration: BoxDecoration(
                       color: AppColors.merchantCardStart,
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Icon(
                       Icons.store_mall_directory_rounded,
@@ -139,7 +139,7 @@ class _MerchantRegisterViewState extends State<MerchantRegisterView> {
                                       e,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        fontSize: 14.5,
+                                        fontSize: 15,
                                         fontWeight: FontWeight.w500,
                                       ),
                                     ),
@@ -183,7 +183,7 @@ class _MerchantRegisterViewState extends State<MerchantRegisterView> {
                   'By registering, you agree to our Terms & Conditions',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: r.sp(11.5),
+                    fontSize: r.sp(12),
                     color: AppColors.textMuted,
                   ),
                 ),

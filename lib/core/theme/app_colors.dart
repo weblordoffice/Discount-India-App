@@ -13,6 +13,10 @@ abstract final class AppColors {
   static const Color scaffoldBg = Color(0xFFF8FAFF);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color surfaceSubtle = Color(0xFFF1F5FB);
+  static const Color primarySoft = Color(0xFFEFF5FF);
+  static const Color successSoft = Color(0xFFDCFCE7);
+  static const Color warningSoft = Color(0xFFFEF3C7);
+  static const Color errorSoft = Color(0xFFFEE2E2);
 
   // Text
   static const Color textPrimary = Color(0xFF0F172A);

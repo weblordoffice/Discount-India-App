@@ -58,7 +58,7 @@ class CustomerLoginView extends GetView<CustomerLoginController> {
                       'Sign in to continue saving',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: r.sp(14.5),
+                        fontSize: r.sp(15),
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -177,7 +177,7 @@ class CustomerLoginView extends GetView<CustomerLoginController> {
                         Text(
                           "Don't have an account? ",
                           style: TextStyle(
-                            fontSize: r.sp(13.5),
+                            fontSize: r.sp(14),
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -186,7 +186,7 @@ class CustomerLoginView extends GetView<CustomerLoginController> {
                           child: Text(
                             'Register',
                             style: TextStyle(
-                              fontSize: r.sp(13.5),
+                              fontSize: r.sp(14),
                               fontWeight: FontWeight.w700,
                               color: AppColors.primary,
                             ),
@@ -265,7 +265,7 @@ class _GoogleBadge extends StatelessWidget {
         child: Text(
           'G',
           style: TextStyle(
-            fontSize: 13.5,
+            fontSize: 14,
             fontWeight: FontWeight.w800,
             color: Color(0xFFEA4335),
           ),

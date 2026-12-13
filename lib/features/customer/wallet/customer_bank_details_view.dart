@@ -117,7 +117,7 @@ class CustomerBankDetailsView extends GetView<CustomerMainController> {
                               Text(
                                 'Verified',
                                 style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: Colors.white,
                                 ),
@@ -175,7 +175,7 @@ class CustomerBankDetailsView extends GetView<CustomerMainController> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF5FF),
+                    color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Row(

@@ -64,7 +64,7 @@ class _MerchantCreateCampaignViewState
                       end: Alignment.bottomRight,
                       colors: [Color(0xFF064E3B), AppColors.merchantGreen],
                     ),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.merchantGreen.withValues(alpha: 0.24),

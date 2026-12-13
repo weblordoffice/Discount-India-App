@@ -79,13 +79,13 @@ class _MerchantOrderDetailViewState extends State<MerchantOrderDetailView> {
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFDCFCE7),
+                        color: AppColors.successSoft,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         _selectedStatus,
                         style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.merchantGreen,
                         ),
@@ -97,7 +97,7 @@ class _MerchantOrderDetailViewState extends State<MerchantOrderDetailView> {
                 Text(
                   'Customer: ${_order.customerName}',
                   style: TextStyle(
-                    fontSize: r.sp(14.5),
+                    fontSize: r.sp(15),
                     fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
@@ -114,7 +114,7 @@ class _MerchantOrderDetailViewState extends State<MerchantOrderDetailView> {
                     Text(
                       _order.phone,
                       style: TextStyle(
-                        fontSize: r.sp(13.5),
+                        fontSize: r.sp(14),
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -200,7 +200,7 @@ class _MerchantOrderDetailViewState extends State<MerchantOrderDetailView> {
                 Text(
                   'Delivery Address',
                   style: TextStyle(
-                    fontSize: r.sp(14.5),
+                    fontSize: r.sp(15),
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -224,7 +224,7 @@ class _MerchantOrderDetailViewState extends State<MerchantOrderDetailView> {
                         child: Text(
                           _order.address,
                           style: TextStyle(
-                            fontSize: r.sp(13.5),
+                            fontSize: r.sp(14),
                             color: AppColors.textSecondary,
                             height: 1.4,
                           ),
@@ -238,7 +238,7 @@ class _MerchantOrderDetailViewState extends State<MerchantOrderDetailView> {
                 Text(
                   'Update Status',
                   style: TextStyle(
-                    fontSize: r.sp(14.5),
+                    fontSize: r.sp(15),
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),

@@ -46,8 +46,8 @@ class CustomerUpiSetupView extends GetView<CustomerMainController> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF5FF),
-                      borderRadius: BorderRadius.circular(18),
+                      color: AppColors.primarySoft,
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
                       'UPI',
@@ -65,7 +65,7 @@ class CustomerUpiSetupView extends GetView<CustomerMainController> {
                   'Set up UPI for faster\nand secure payments',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: r.sp(14.5),
+                    fontSize: r.sp(15),
                     color: AppColors.textSecondary,
                     height: 1.4,
                   ),
@@ -91,7 +91,7 @@ class CustomerUpiSetupView extends GetView<CustomerMainController> {
                             ),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? const Color(0xFFEFF5FF)
+                                  ? AppColors.primarySoft
                                   : AppColors.surface,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(

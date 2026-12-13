@@ -121,8 +121,8 @@ class MerchantReservationsView extends GetView<MerchantController> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: item.status == 'Confirmed'
-                                          ? const Color(0xFFDCFCE7)
-                                          : const Color(0xFFFEF3C7),
+                                          ? AppColors.successSoft
+                                          : AppColors.warningSoft,
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
@@ -218,12 +218,12 @@ class _SegmentPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 11),
         decoration: BoxDecoration(
           color: selected ? AppColors.merchantGreen : AppColors.surface,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: selected ? AppColors.merchantGreen : AppColors.border,
           ),
@@ -232,7 +232,7 @@ class _SegmentPill extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 13.5,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
               color: selected ? Colors.white : AppColors.textPrimary,
             ),

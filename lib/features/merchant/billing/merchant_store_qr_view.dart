@@ -72,7 +72,7 @@ class MerchantStoreQrView extends StatelessWidget {
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: AppColors.merchantBorder,
                         width: 1.5,

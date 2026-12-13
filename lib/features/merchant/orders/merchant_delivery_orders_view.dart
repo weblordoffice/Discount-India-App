@@ -172,10 +172,10 @@ class _OrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final (Color bg, Color fg) = switch (order.status) {
       'Out for Delivery' => (
-        const Color(0xFFDCFCE7),
+        AppColors.successSoft,
         AppColors.merchantGreen,
       ),
-      'Delivered' => (const Color(0xFFEFF5FF), AppColors.primary),
+      'Delivered' => (AppColors.primarySoft, AppColors.primary),
       _ => (const Color(0xFFFFEDD5), const Color(0xFFC2410C)),
     };
 
@@ -247,7 +247,7 @@ class _OrderCard extends StatelessWidget {
                   child: Text(
                     order.status,
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: fg,
                     ),

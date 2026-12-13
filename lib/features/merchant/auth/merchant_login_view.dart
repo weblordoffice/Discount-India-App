@@ -176,7 +176,7 @@ class _MerchantLoginViewState extends State<MerchantLoginView> {
                       child: Text(
                         'Forgot Password?',
                         style: TextStyle(
-                          fontSize: r.sp(13.5),
+                          fontSize: r.sp(14),
                           fontWeight: FontWeight.w600,
                           color: AppColors.merchantGreen,
                         ),
@@ -209,7 +209,7 @@ class _MerchantLoginViewState extends State<MerchantLoginView> {
                       Text(
                         "Don't have an account? ",
                         style: TextStyle(
-                          fontSize: r.sp(13.5),
+                          fontSize: r.sp(14),
                           color: AppColors.textSecondary,
                         ),
                       ),
@@ -218,7 +218,7 @@ class _MerchantLoginViewState extends State<MerchantLoginView> {
                         child: Text(
                           'Sign Up',
                           style: TextStyle(
-                            fontSize: r.sp(13.5),
+                            fontSize: r.sp(14),
                             fontWeight: FontWeight.w700,
                             color: AppColors.merchantGreen,
                           ),

@@ -64,7 +64,7 @@ class CustomerFestivalOffersView extends StatelessWidget {
                       end: Alignment.bottomRight,
                       colors: [Color(0xFF0A2472), Color(0xFF1D4ED8)],
                     ),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.primary.withValues(alpha: 0.25),
@@ -100,7 +100,7 @@ class CustomerFestivalOffersView extends StatelessWidget {
                         ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFFACC15),
-                          foregroundColor: const Color(0xFF0F172A),
+                          foregroundColor: AppColors.textPrimary,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 22,
@@ -126,12 +126,12 @@ class CustomerFestivalOffersView extends StatelessWidget {
                     padding: EdgeInsets.only(bottom: r.h(12)),
                     child: InkWell(
                       onTap: () => CustomSnackbar.info('$title — $sub'),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                       child: Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
@@ -140,7 +140,7 @@ class CustomerFestivalOffersView extends StatelessWidget {
                               width: 56,
                               height: 56,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF5FF),
+                                color: AppColors.primarySoft,
                                 borderRadius: BorderRadius.circular(14),
                               ),
                               child: Icon(
@@ -174,7 +174,7 @@ class CustomerFestivalOffersView extends StatelessWidget {
                                   Text(
                                     valid,
                                     style: const TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       color: AppColors.textMuted,
                                     ),
                                   ),
@@ -193,7 +193,7 @@ class CustomerFestivalOffersView extends StatelessWidget {
                               child: Text(
                                 badge,
                                 style: const TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: Colors.white,
                                 ),

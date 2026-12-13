@@ -55,7 +55,7 @@ class CustomerWalletView extends GetView<CustomerMainController> {
                       end: Alignment.bottomRight,
                       colors: [AppColors.primaryLight, AppColors.primaryDark],
                     ),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.primary.withValues(alpha: 0.28),
@@ -202,7 +202,7 @@ class CustomerWalletView extends GetView<CustomerMainController> {
                       child: Text(
                         'Recent Transactions',
                         style: TextStyle(
-                          fontSize: r.sp(16.5),
+                          fontSize: r.sp(17),
                           fontWeight: FontWeight.w800,
                           color: AppColors.textPrimary,
                         ),
@@ -276,7 +276,7 @@ class _WalletAction extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF5FF),
+                color: AppColors.primarySoft,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(icon, color: AppColors.primary, size: 22),
@@ -286,7 +286,7 @@ class _WalletAction extends StatelessWidget {
               label,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 11.5,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
                 height: 1.2,
@@ -372,7 +372,7 @@ class _TxRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: credit ? const Color(0xFFDCFCE7) : const Color(0xFFEFF5FF),
+              color: credit ? AppColors.successSoft : AppColors.primarySoft,
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -408,7 +408,7 @@ class _TxRow extends StatelessWidget {
           Text(
             amount,
             style: TextStyle(
-              fontSize: 14.5,
+              fontSize: 15,
               fontWeight: FontWeight.w800,
               color: credit ? AppColors.merchantGreen : AppColors.textPrimary,
             ),

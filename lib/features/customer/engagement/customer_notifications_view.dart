@@ -116,7 +116,7 @@ class CustomerNotificationsView extends GetView<CustomerMainController> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 12.5,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: selected
                                         ? Colors.white
@@ -181,7 +181,7 @@ class CustomerNotificationsView extends GetView<CustomerMainController> {
                                   Text(
                                     item.$2,
                                     style: TextStyle(
-                                      fontSize: r.sp(12.5),
+                                      fontSize: r.sp(13),
                                       color: AppColors.textSecondary,
                                     ),
                                   ),
@@ -192,7 +192,7 @@ class CustomerNotificationsView extends GetView<CustomerMainController> {
                             Text(
                               item.$3,
                               style: const TextStyle(
-                                fontSize: 11.5,
+                                fontSize: 12,
                                 color: AppColors.textMuted,
                               ),
                             ),

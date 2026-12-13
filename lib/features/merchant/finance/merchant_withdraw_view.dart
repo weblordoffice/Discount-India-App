@@ -60,7 +60,7 @@ class _MerchantWithdrawViewState extends State<MerchantWithdrawView> {
                         AppColors.merchantCardEnd,
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: AppColors.merchantBorder.withValues(alpha: 0.45),
                     ),
@@ -114,7 +114,7 @@ class _MerchantWithdrawViewState extends State<MerchantWithdrawView> {
                 Text(
                   'Select Method',
                   style: TextStyle(
-                    fontSize: r.sp(14.5),
+                    fontSize: r.sp(15),
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -249,7 +249,7 @@ class _MerchantWithdrawViewState extends State<MerchantWithdrawView> {
                     Text(
                       'Secure & Instant Transfer',
                       style: TextStyle(
-                        fontSize: r.sp(12.5),
+                        fontSize: r.sp(13),
                         fontWeight: FontWeight.w600,
                         color: AppColors.textSecondary,
                       ),

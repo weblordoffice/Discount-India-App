@@ -121,7 +121,7 @@ class _MerchantOtpViewState extends State<MerchantOtpView> {
                     child: Text(
                       'Resend OTP in $formatted',
                       style: TextStyle(
-                        fontSize: r.sp(13.5),
+                        fontSize: r.sp(14),
                         fontWeight: FontWeight.w600,
                         color: AppColors.merchantGreen,
                       ),
@@ -151,7 +151,7 @@ class _MerchantOtpViewState extends State<MerchantOtpView> {
                       child: RichText(
                         text: TextSpan(
                           style: TextStyle(
-                            fontSize: r.sp(13.5),
+                            fontSize: r.sp(14),
                             color: AppColors.textSecondary,
                           ),
                           children: const [

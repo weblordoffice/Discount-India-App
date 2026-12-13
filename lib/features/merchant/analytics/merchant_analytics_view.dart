@@ -64,7 +64,7 @@ class _MerchantAnalyticsViewState extends State<MerchantAnalyticsView> {
                                     Text(
                                       e,
                                       style: const TextStyle(
-                                        fontSize: 13.5,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -104,21 +104,21 @@ class _MerchantAnalyticsViewState extends State<MerchantAnalyticsView> {
                           Text(
                             '1 Nov',
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: AppColors.textMuted,
                             ),
                           ),
                           Text(
                             '15 Nov',
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: AppColors.textMuted,
                             ),
                           ),
                           Text(
                             '30 Nov',
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: AppColors.textMuted,
                             ),
                           ),
@@ -202,7 +202,7 @@ class _AnalyticsStatCard extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 13,
                   color: AppColors.textSecondary,
                 ),
               ),

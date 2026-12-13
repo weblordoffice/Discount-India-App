@@ -111,7 +111,7 @@ class _MerchantBillHistoryViewState extends State<MerchantBillHistoryView> {
                                 Text(
                                   id,
                                   style: const TextStyle(
-                                    fontSize: 14.5,
+                                    fontSize: 15,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.textPrimary,
                                   ),
@@ -142,13 +142,13 @@ class _MerchantBillHistoryViewState extends State<MerchantBillHistoryView> {
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFDCFCE7),
+                              color: AppColors.successSoft,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
                               status,
                               style: const TextStyle(
-                                fontSize: 11.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.merchantGreen,
                               ),

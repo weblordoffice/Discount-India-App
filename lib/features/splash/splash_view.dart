@@ -169,7 +169,7 @@ class _AnimatedSplashContentState extends State<_AnimatedSplashContent>
             'Compare Prices. Shop Smart.\nEarn Instant 5% Cashback.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: r.sp(15.5),
+              fontSize: r.sp(16),
               fontWeight: FontWeight.w400,
               color: Colors.white.withValues(alpha: 0.86),
               height: 1.48,
@@ -189,7 +189,7 @@ class _AnimatedSplashContentState extends State<_AnimatedSplashContent>
           Text(
             'Loading your savings...',
             style: TextStyle(
-              fontSize: r.sp(13.5),
+              fontSize: r.sp(14),
               fontWeight: FontWeight.w500,
               color: Colors.white.withValues(alpha: 0.80),
               letterSpacing: 0.2,

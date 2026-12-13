@@ -132,7 +132,7 @@ class _CustomerAddFamilyMemberViewState
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF5FF),
+                    color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Row(
@@ -147,7 +147,7 @@ class _CustomerAddFamilyMemberViewState
                         child: Text(
                           "Invitation will be sent to family member's mobile number",
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: AppColors.primaryDark,
                             fontWeight: FontWeight.w500,
                           ),

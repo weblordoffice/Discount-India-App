@@ -62,7 +62,7 @@ class _CustomerTransferFamilyViewState
                         AppColors.customerCardEnd,
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                   child: Obx(
                     () => Row(
@@ -117,7 +117,7 @@ class _CustomerTransferFamilyViewState
                           style: OutlinedButton.styleFrom(
                             side: const BorderSide(color: AppColors.border),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(16),
                             ),
                           ),
                           child: Text(

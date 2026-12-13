@@ -54,7 +54,7 @@ class _CustomerWithdrawViewState extends State<CustomerWithdrawView> {
                         AppColors.customerCardEnd,
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: AppColors.customerBorder.withValues(alpha: 0.45),
                     ),
@@ -129,7 +129,7 @@ class _CustomerWithdrawViewState extends State<CustomerWithdrawView> {
                           style: OutlinedButton.styleFrom(
                             side: const BorderSide(color: AppColors.border),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(16),
                             ),
                           ),
                           child: Text(
@@ -223,7 +223,7 @@ class _CustomerWithdrawViewState extends State<CustomerWithdrawView> {
                     Text(
                       'Processing time: 1-2 hours',
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: AppColors.textSecondary,
                       ),
                     ),

@@ -137,8 +137,8 @@ class MerchantLedgerView extends GetView<MerchantController> {
                             padding: const EdgeInsets.all(9),
                             decoration: BoxDecoration(
                               color: tx.isCredit
-                                  ? const Color(0xFFDCFCE7)
-                                  : const Color(0xFFEFF5FF),
+                                  ? AppColors.successSoft
+                                  : AppColors.primarySoft,
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
@@ -159,7 +159,7 @@ class MerchantLedgerView extends GetView<MerchantController> {
                                 Text(
                                   tx.title,
                                   style: const TextStyle(
-                                    fontSize: 14.5,
+                                    fontSize: 15,
                                     fontWeight: FontWeight.w700,
                                     color: AppColors.textPrimary,
                                   ),
@@ -178,7 +178,7 @@ class MerchantLedgerView extends GetView<MerchantController> {
                           Text(
                             tx.amountText,
                             style: TextStyle(
-                              fontSize: 14.5,
+                              fontSize: 15,
                               fontWeight: FontWeight.w800,
                               color: tx.isCredit
                                   ? AppColors.merchantGreen
@@ -225,7 +225,7 @@ class _SummaryRow extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 13.5,
+              fontSize: 14,
               fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
               color: bold ? AppColors.textPrimary : AppColors.textSecondary,
             ),
@@ -234,7 +234,7 @@ class _SummaryRow extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-            fontSize: 14.5,
+            fontSize: 15,
             fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
             color: AppColors.textPrimary,
           ),

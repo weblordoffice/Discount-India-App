@@ -98,7 +98,7 @@ class CustomerDigitalReceiptView extends StatelessWidget {
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: Column(
@@ -205,7 +205,7 @@ class _ReceiptRow extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            fontSize: 14.5,
+            fontSize: 15,
             fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
           ),
@@ -220,7 +220,7 @@ class _ReceiptBarcodePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF0F172A);
+    final paint = Paint()..color = AppColors.textPrimary;
     const widths = [2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 3, 2, 1, 2, 4, 1, 2];
     final total = widths.fold<int>(0, (a, b) => a + b + 1);
     final unit = size.width / total;

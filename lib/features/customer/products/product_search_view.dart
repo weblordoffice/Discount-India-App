@@ -128,7 +128,7 @@ class _ProductSearchViewState extends State<ProductSearchView> {
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: AppColors.border),
                             ),
                             child: Row(
@@ -148,7 +148,7 @@ class _ProductSearchViewState extends State<ProductSearchView> {
                                       Text(
                                         product.name,
                                         style: TextStyle(
-                                          fontSize: r.sp(15.5),
+                                          fontSize: r.sp(16),
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.textPrimary,
                                         ),
@@ -159,7 +159,7 @@ class _ProductSearchViewState extends State<ProductSearchView> {
                                           Text(
                                             '₹${product.price}',
                                             style: TextStyle(
-                                              fontSize: r.sp(15.5),
+                                              fontSize: r.sp(16),
                                               fontWeight: FontWeight.w800,
                                               color: AppColors.textPrimary,
                                             ),
@@ -183,7 +183,7 @@ class _ProductSearchViewState extends State<ProductSearchView> {
                                           vertical: 3,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFDCFCE7),
+                                          color: AppColors.successSoft,
                                           borderRadius: BorderRadius.circular(
                                             6,
                                           ),
@@ -191,7 +191,7 @@ class _ProductSearchViewState extends State<ProductSearchView> {
                                         child: Text(
                                           '${product.discountPercent}% OFF',
                                           style: const TextStyle(
-                                            fontSize: 11.5,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w700,
                                             color: AppColors.merchantGreen,
                                           ),
