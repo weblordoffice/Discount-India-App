@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:get/get.dart' hide Response;
+import 'package:get/get.dart' hide FormData, MultipartFile, Response;
 
 import '../../core/constants/api_constants.dart';
 import '../../core/network/dio_client.dart';
@@ -50,5 +50,41 @@ class StoreApiService extends GetxService {
       ApiConstants.storeSubscription,
       data: {'plan': plan, ...?extra},
     );
+  }
+
+  /// GET /api/v1/stores/merchant/my-store
+  Future<Response<dynamic>> getMyStore() {
+    return _client.get(ApiConstants.merchantMyStore);
+  }
+
+  /// PUT /api/v1/stores/merchant/my-store
+  Future<Response<dynamic>> updateMyStore({
+    required Map<String, dynamic> payload,
+  }) {
+    return _client.put(ApiConstants.merchantMyStore, data: payload);
+  }
+
+  /// POST /api/v1/stores/merchant/upload-image
+  /// [type] can be `'logo'` or `'bannerImage'`.
+  Future<Response<dynamic>> uploadMerchantStoreImage({
+    required String filePath,
+    String type = 'bannerImage',
+  }) async {
+    final formData = FormData.fromMap({
+      'image': await MultipartFile.fromFile(filePath),
+      'type': type,
+    });
+    return _client.post(ApiConstants.merchantUploadStoreImage, data: formData);
+  }
+
+  /// POST /api/v1/stores/:id/upload-image
+  Future<Response<dynamic>> uploadStoreImageById({
+    required String storeId,
+    required String filePath,
+  }) async {
+    final formData = FormData.fromMap({
+      'image': await MultipartFile.fromFile(filePath),
+    });
+    return _client.post(ApiConstants.storeUploadImage(storeId), data: formData);
   }
 }

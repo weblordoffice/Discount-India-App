@@ -193,6 +193,17 @@ class MerchantDashboardController extends GetxController {
       _applyStoreMap(updated);
       final box = GetStorage(StorageKeys.boxName);
       await box.write(_storeStorageKey, updated);
+      if (Get.isRegistered<StoreApiService>() && _hasAuthToken) {
+        await Get.find<StoreApiService>().updateMyStore(
+          payload: {
+            'name': updated['storeName'],
+            'category': updated['category'],
+            'openingHours': updated['timings'],
+            'address': updated['address'],
+            'phone': updated['phone'],
+          },
+        );
+      }
       if (Get.isRegistered<AuthApiService>() &&
           Get.find<AuthApiService>().isLoggedIn) {
         await Get.find<AuthApiService>().updateProfile(
@@ -203,6 +214,46 @@ class MerchantDashboardController extends GetxController {
       }
     } catch (_) {
       // Local cache updated
+    } finally {
+      isSaving.value = false;
+    }
+  }
+
+  Future<bool> uploadStoreImage(
+    String filePath, {
+    String type = 'bannerImage',
+  }) async {
+    if (filePath.trim().isEmpty ||
+        !Get.isRegistered<StoreApiService>() ||
+        !_hasAuthToken) {
+      return false;
+    }
+    isSaving.value = true;
+    try {
+      final res = await Get.find<StoreApiService>().uploadMerchantStoreImage(
+        filePath: filePath,
+        type: type,
+      );
+      final data = res.data;
+      if (data is Map<String, dynamic>) {
+        final payload = data['data'] is Map<String, dynamic>
+            ? data['data'] as Map<String, dynamic>
+            : data;
+        if (payload['store'] is Map<String, dynamic>) {
+          _applyStoreMap(payload['store'] as Map<String, dynamic>);
+        } else {
+          final url = (payload['bannerImage'] ??
+                  payload['logo'] ??
+                  payload['imageUrl'] ??
+                  AppNetworkImage.extractUrl(payload))
+              .toString()
+              .trim();
+          if (url.isNotEmpty) storeImageUrl.value = url;
+        }
+      }
+      return true;
+    } catch (_) {
+      return false;
     } finally {
       isSaving.value = false;
     }
@@ -308,6 +359,24 @@ class MerchantDashboardController extends GetxController {
         if (payload['store'] is Map<String, dynamic>) {
           _applyStoreMap(payload['store'] as Map<String, dynamic>);
         }
+      }
+      try {
+        final storeRes = await Get.find<StoreApiService>().getMyStore();
+        final sData = storeRes.data;
+        if (sData is Map<String, dynamic>) {
+          final sPayload = sData['data'] is Map<String, dynamic>
+              ? sData['data'] as Map<String, dynamic>
+              : sData;
+          final storeMap = sPayload['store'] is Map<String, dynamic>
+              ? sPayload['store'] as Map<String, dynamic>
+              : sPayload;
+          _applyStoreMap(storeMap);
+        }
+      } catch (_) {}
+      if (data is Map<String, dynamic>) {
+        final payload = data['data'] is Map<String, dynamic>
+            ? data['data'] as Map<String, dynamic>
+            : data;
         final sales = payload['todaySales'] ?? payload['totalSales'];
         if (sales != null) {
           final s = sales.toString();

@@ -76,7 +76,16 @@ class NotificationsScreen extends StatelessWidget {
                   icon: Icon(
                     Icons.done_all_rounded,
                     color: _navy,
-                    size: Responsive.w(24),
+                    size: Responsive.w(23),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Clear all',
+                  onPressed: controller.clearAll,
+                  icon: Icon(
+                    Icons.delete_sweep_outlined,
+                    color: _primaryRed,
+                    size: Responsive.w(23),
                   ),
                 ),
               ],
@@ -186,94 +195,117 @@ class NotificationsScreen extends StatelessWidget {
                           itemBuilder: (context, index) {
                             final n = filtered[index];
                             final isUnread = n['read'] != true;
-                            return InkWell(
-                              onTap: () => controller.markAsRead(n),
-                              borderRadius:
-                                  BorderRadius.circular(Responsive.r(20)),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: Responsive.w(16),
-                                  vertical: Responsive.h(14),
+                            final itemKey =
+                                '${n['id']}_${n['title']}_$index';
+                            return Dismissible(
+                              key: ValueKey(itemKey),
+                              direction: DismissDirection.endToStart,
+                              background: Container(
+                                alignment: Alignment.centerRight,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
                                 ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CircleAvatar(
-                                      radius: 22,
-                                      backgroundColor: n['color'] as Color,
-                                      child: Icon(
-                                        n['icon'] as IconData,
-                                        color: Colors.white,
-                                        size: 22,
+                                color: _primaryRed,
+                                child: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  color: Colors.white,
+                                  size: 26,
+                                ),
+                              ),
+                              onDismissed: (_) =>
+                                  controller.deleteNotification(n),
+                              child: InkWell(
+                                onTap: () => controller.markAsRead(n),
+                                borderRadius:
+                                    BorderRadius.circular(Responsive.r(20)),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: Responsive.w(16),
+                                    vertical: Responsive.h(14),
+                                  ),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      CircleAvatar(
+                                        radius: 22,
+                                        backgroundColor: n['color'] as Color,
+                                        child: Icon(
+                                          n['icon'] as IconData,
+                                          color: Colors.white,
+                                          size: 22,
+                                        ),
                                       ),
-                                    ),
-                                    SizedBox(width: Responsive.w(14)),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: Text(
-                                                  n['title'] as String,
-                                                  style: TextStyle(
-                                                    fontSize:
-                                                        Responsive.sp(15),
-                                                    fontWeight: isUnread
-                                                        ? FontWeight.w800
-                                                        : FontWeight.w600,
-                                                    color: _navy,
-                                                    height: 1.2,
+                                      SizedBox(width: Responsive.w(14)),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    n['title'] as String,
+                                                    style: TextStyle(
+                                                      fontSize:
+                                                          Responsive.sp(15),
+                                                      fontWeight: isUnread
+                                                          ? FontWeight.w800
+                                                          : FontWeight.w600,
+                                                      color: _navy,
+                                                      height: 1.2,
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                              if (isUnread)
-                                                Container(
-                                                  width: 8,
-                                                  height: 8,
-                                                  margin: const EdgeInsets.only(
-                                                    left: 6,
+                                                if (isUnread)
+                                                  Container(
+                                                    width: 8,
+                                                    height: 8,
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                      left: 6,
+                                                    ),
+                                                    decoration:
+                                                        const BoxDecoration(
+                                                      color: _primaryRed,
+                                                      shape: BoxShape.circle,
+                                                    ),
                                                   ),
-                                                  decoration:
-                                                      const BoxDecoration(
-                                                    color: _primaryRed,
-                                                    shape: BoxShape.circle,
-                                                  ),
-                                                ),
-                                            ],
-                                          ),
-                                          const SizedBox(height: 3),
-                                          Text(
-                                            n['sub'] as String,
-                                            style: TextStyle(
-                                              fontSize: Responsive.sp(13),
-                                              color: const Color(0xFF5A6B7C),
+                                              ],
                                             ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              n['sub'] as String,
+                                              style: TextStyle(
+                                                fontSize: Responsive.sp(13),
+                                                color:
+                                                    const Color(0xFF5A6B7C),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            n['time'] as String,
+                                            style: TextStyle(
+                                              fontSize: Responsive.sp(12),
+                                              color: const Color(0xFF7A8B9C),
+                                            ),
+                                          ),
+                                          const Icon(
+                                            Icons.chevron_right_rounded,
+                                            size: 17,
+                                            color: Color(0xFF8C9AA8),
                                           ),
                                         ],
                                       ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Text(
-                                          n['time'] as String,
-                                          style: TextStyle(
-                                            fontSize: Responsive.sp(12),
-                                            color: const Color(0xFF7A8B9C),
-                                          ),
-                                        ),
-                                        const Icon(
-                                          Icons.chevron_right_rounded,
-                                          size: 17,
-                                          color: Color(0xFF8C9AA8),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             );

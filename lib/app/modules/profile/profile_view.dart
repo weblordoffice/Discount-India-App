@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../core/utils/app_background_scafold.dart';
 import '../../core/utils/responsive.dart';
@@ -157,24 +158,64 @@ class ProfileScreen extends StatelessWidget {
                         Obx(
                           () => Row(
                             children: [
-                              CircleAvatar(
-                                radius: 44,
-                                backgroundColor: const Color(0xFFFFD6D9),
-                                child: controller.avatarUrl.value.isNotEmpty
-                                    ? AppNetworkImage(
-                                        imageUrl: controller.avatarUrl.value,
-                                        fallbackIcon: Icons.person_rounded,
-                                        fallbackColor: _navy,
-                                        iconSize: 52,
-                                        width: 88,
-                                        height: 88,
-                                        borderRadius: BorderRadius.circular(44),
-                                      )
-                                    : const Icon(
-                                        Icons.person_rounded,
-                                        size: 52,
-                                        color: _navy,
+                              GestureDetector(
+                                onTap: () => _pickAndUploadAvatar(
+                                  context,
+                                  controller,
+                                ),
+                                child: Stack(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 44,
+                                      backgroundColor: const Color(0xFFFFD6D9),
+                                      child: controller.isUploadingPic.value
+                                          ? const CircularProgressIndicator(
+                                              strokeWidth: 2.5,
+                                              color: _primaryRed,
+                                            )
+                                          : (controller
+                                                  .avatarUrl.value.isNotEmpty
+                                              ? AppNetworkImage(
+                                                  imageUrl: controller
+                                                      .avatarUrl.value,
+                                                  fallbackIcon:
+                                                      Icons.person_rounded,
+                                                  fallbackColor: _navy,
+                                                  iconSize: 52,
+                                                  width: 88,
+                                                  height: 88,
+                                                  borderRadius:
+                                                      BorderRadius.circular(44),
+                                                )
+                                              : const Icon(
+                                                  Icons.person_rounded,
+                                                  size: 52,
+                                                  color: _navy,
+                                                )),
+                                    ),
+                                    Positioned(
+                                      right: 0,
+                                      bottom: 0,
+                                      child: Container(
+                                        width: 28,
+                                        height: 28,
+                                        decoration: BoxDecoration(
+                                          color: _primaryRed,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: Colors.white,
+                                            width: 2,
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.camera_alt_rounded,
+                                          color: Colors.white,
+                                          size: 14,
+                                        ),
                                       ),
+                                    ),
+                                  ],
+                                ),
                               ),
                               SizedBox(width: Responsive.w(16)),
                               Expanded(
@@ -384,13 +425,58 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  Future<void> _pickAndUploadAvatar(
+    BuildContext context,
+    ProfileController controller,
+  ) async {
+    final picker = ImagePicker();
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_rounded, color: _navy),
+              title: const Text('Choose from Gallery'),
+              onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt_rounded, color: _navy),
+              title: const Text('Take a Photo'),
+              onTap: () => Navigator.pop(ctx, ImageSource.camera),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null) return;
+    final picked = await picker.pickImage(
+      source: source,
+      imageQuality: 80,
+      maxWidth: 1024,
+    );
+    if (picked == null) return;
+    final ok = await controller.uploadProfilePic(picked.path);
+    Get.snackbar(
+      ok ? 'Updated' : 'Upload Failed',
+      ok
+          ? 'Profile picture updated!'
+          : 'Could not upload profile picture.',
+      snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
   void _showEditProfileSheet(
     BuildContext context,
     ProfileController controller,
   ) {
     final nameCtrl = TextEditingController(text: controller.userName.value);
-    final emailCtrl =
-        TextEditingController(text: controller.userSubtitle.value);
+    final emailCtrl = TextEditingController(text: controller.userEmail.value);
+    final phoneCtrl = TextEditingController(text: controller.userPhone.value);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -433,6 +519,15 @@ class ProfileScreen extends StatelessWidget {
                 border: OutlineInputBorder(),
               ),
             ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: phoneCtrl,
+              keyboardType: TextInputType.phone,
+              decoration: const InputDecoration(
+                labelText: 'Phone Number',
+                border: OutlineInputBorder(),
+              ),
+            ),
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
@@ -442,15 +537,16 @@ class ProfileScreen extends StatelessWidget {
                   final ok = await controller.updateProfile(
                     name: nameCtrl.text,
                     email: emailCtrl.text,
+                    phone: phoneCtrl.text,
                   );
                   if (ctx.mounted) Navigator.pop(ctx);
-                  if (!ok) {
-                    Get.snackbar(
-                      'Unavailable',
-                      'Profile update is not supported by the server yet.',
-                      snackPosition: SnackPosition.BOTTOM,
-                    );
-                  }
+                  Get.snackbar(
+                    ok ? 'Saved' : 'Update Failed',
+                    ok
+                        ? 'Profile updated successfully.'
+                        : 'Could not update profile. Please try again.',
+                    snackPosition: SnackPosition.BOTTOM,
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _primaryRed,

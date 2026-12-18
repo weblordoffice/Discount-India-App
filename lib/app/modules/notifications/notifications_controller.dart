@@ -100,6 +100,32 @@ class NotificationsController extends GetxController {
     }
   }
 
+  Future<void> deleteNotification(Map<String, dynamic> notification) async {
+    final id = (notification['id'] ?? '').toString();
+    notifications.remove(notification);
+    _recomputeUnread();
+    if (id.isNotEmpty &&
+        Get.isRegistered<NotificationApiService>() &&
+        Get.isRegistered<AuthApiService>() &&
+        Get.find<AuthApiService>().isLoggedIn) {
+      try {
+        await Get.find<NotificationApiService>().deleteNotification(id: id);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> clearAll() async {
+    notifications.clear();
+    unreadCount.value = 0;
+    if (Get.isRegistered<NotificationApiService>() &&
+        Get.isRegistered<AuthApiService>() &&
+        Get.find<AuthApiService>().isLoggedIn) {
+      try {
+        await Get.find<NotificationApiService>().clearAllNotifications();
+      } catch (_) {}
+    }
+  }
+
   Future<void> refreshNotifications() async {
     if (!Get.isRegistered<NotificationApiService>()) return;
     if (Get.isRegistered<AuthApiService>() &&

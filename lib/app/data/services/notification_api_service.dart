@@ -55,4 +55,14 @@ class NotificationApiService extends GetxService {
   Future<Response<dynamic>> sendTestPush() {
     return _client.post(ApiConstants.notificationsTest);
   }
+
+  /// DELETE /api/v1/notifications/:id
+  Future<Response<dynamic>> deleteNotification({required String id}) {
+    return _client.delete(ApiConstants.notificationById(id));
+  }
+
+  /// DELETE /api/v1/notifications/clear-all
+  Future<Response<dynamic>> clearAllNotifications() {
+    return _client.delete(ApiConstants.notificationsClearAll);
+  }
 }

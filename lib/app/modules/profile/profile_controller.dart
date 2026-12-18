@@ -9,8 +9,11 @@ import '../../routes/app_routes.dart';
 
 class ProfileController extends GetxController {
   final isLoading = false.obs;
+  final isUploadingPic = false.obs;
   final userName = 'Customer'.obs;
   final userSubtitle = ''.obs;
+  final userEmail = ''.obs;
+  final userPhone = ''.obs;
   final walletBalance = '₹0'.obs;
   final avatarUrl = ''.obs;
 
@@ -84,6 +87,8 @@ class ProfileController extends GetxController {
     }
     final email = (map['email'] ?? '').toString().trim();
     final phone = (map['phone'] ?? '').toString().trim();
+    if (email.isNotEmpty) userEmail.value = email;
+    if (phone.isNotEmpty) userPhone.value = phone;
     if (email.isNotEmpty) {
       userSubtitle.value = email;
     } else if (phone.isNotEmpty) {
@@ -100,7 +105,8 @@ class ProfileController extends GetxController {
       final s = balance.toString();
       walletBalance.value = s.startsWith('₹') ? s : '₹$s';
     }
-    final url = AppNetworkImage.extractUrl(map);
+    final directPic = (map['profilePic'] ?? '').toString().trim();
+    final url = directPic.isNotEmpty ? directPic : AppNetworkImage.extractUrl(map);
     if (url.isNotEmpty) {
       avatarUrl.value = url;
     }
@@ -109,9 +115,11 @@ class ProfileController extends GetxController {
   Future<bool> updateProfile({
     required String name,
     required String email,
+    String? phone,
   }) async {
     final trimmedName = name.trim();
     final trimmedEmail = email.trim();
+    final trimmedPhone = phone?.trim() ?? '';
     if (trimmedName.isEmpty) return false;
     isLoading.value = true;
     try {
@@ -120,17 +128,58 @@ class ProfileController extends GetxController {
         await Get.find<AuthApiService>().updateProfile(
           name: trimmedName,
           email: trimmedEmail.isNotEmpty ? trimmedEmail : null,
+          phone: trimmedPhone.isNotEmpty ? trimmedPhone : null,
         );
       }
       userName.value = trimmedName;
       if (trimmedEmail.isNotEmpty) {
+        userEmail.value = trimmedEmail;
         userSubtitle.value = trimmedEmail;
+      }
+      if (trimmedPhone.isNotEmpty) {
+        userPhone.value = trimmedPhone;
+        if (trimmedEmail.isEmpty) userSubtitle.value = trimmedPhone;
       }
       return true;
     } catch (_) {
       return false;
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<bool> uploadProfilePic(String filePath) async {
+    if (filePath.trim().isEmpty || !Get.isRegistered<AuthApiService>()) {
+      return false;
+    }
+    isUploadingPic.value = true;
+    try {
+      final res = await Get.find<AuthApiService>().uploadProfilePic(
+        filePath: filePath,
+      );
+      final data = res.data;
+      if (data is Map<String, dynamic>) {
+        final payload = data['data'] is Map<String, dynamic>
+            ? data['data'] as Map<String, dynamic>
+            : data;
+        final user = payload['user'] is Map<String, dynamic>
+            ? payload['user'] as Map<String, dynamic>
+            : payload;
+        final url = (payload['profilePic'] ??
+                payload['imageUrl'] ??
+                user['profilePic'] ??
+                AppNetworkImage.extractUrl(user))
+            .toString()
+            .trim();
+        if (url.isNotEmpty) {
+          avatarUrl.value = url;
+        }
+      }
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      isUploadingPic.value = false;
     }
   }
 

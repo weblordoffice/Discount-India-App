@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../core/utils/app_background_scafold.dart';
 import '../../core/utils/responsive.dart';
@@ -102,22 +103,27 @@ class StoreProfileScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Container(
-                                height: Responsive.h(165),
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      Color(0xFF2E7D32),
-                                      Color(0xFF4CAF50),
-                                    ],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                  ),
-                                  borderRadius: BorderRadius.vertical(
-                                    top: Radius.circular(Responsive.r(22)),
-                                  ),
+                              GestureDetector(
+                                onTap: () => _pickAndUploadStoreImage(
+                                  context,
+                                  controller,
                                 ),
+                                child: Container(
+                                  height: Responsive.h(165),
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    gradient: const LinearGradient(
+                                      colors: [
+                                        Color(0xFF2E7D32),
+                                        Color(0xFF4CAF50),
+                                      ],
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                    ),
+                                    borderRadius: BorderRadius.vertical(
+                                      top: Radius.circular(Responsive.r(22)),
+                                    ),
+                                  ),
                                 child: controller.storeImageUrl.value.isNotEmpty
                                     ? AppNetworkImage(
                                         imageUrl:
@@ -155,6 +161,7 @@ class StoreProfileScreen extends StatelessWidget {
                                           ),
                                         ],
                                       ),
+                                ),
                               ),
                               Padding(
                                 padding: EdgeInsets.all(Responsive.w(18)),
@@ -418,6 +425,25 @@ class StoreProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Future<void> _pickAndUploadStoreImage(
+    BuildContext context,
+    MerchantDashboardController controller,
+  ) async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+      maxWidth: 1200,
+    );
+    if (picked == null) return;
+    final ok = await controller.uploadStoreImage(picked.path);
+    Get.snackbar(
+      ok ? 'Updated' : 'Upload Failed',
+      ok ? 'Store image uploaded!' : 'Could not upload store image.',
+      snackPosition: SnackPosition.BOTTOM,
     );
   }
 

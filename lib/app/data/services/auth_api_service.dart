@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:get/get.dart' hide Response;
+import 'package:get/get.dart' hide FormData, MultipartFile, Response;
 import 'package:get_storage/get_storage.dart';
 
 import '../../core/constants/api_constants.dart';
@@ -103,7 +103,7 @@ class AuthApiService extends GetxService {
     return response;
   }
 
-  /// PUT /api/v1/auth/me
+  /// PUT /api/v1/auth/profile
   Future<Response<dynamic>> updateProfile({
     required String name,
     String? email,
@@ -111,6 +111,7 @@ class AuthApiService extends GetxService {
     String? referralCode,
     String? phone,
     String? role,
+    String? profilePic,
   }) async {
     final payload = <String, dynamic>{
       'name': name,
@@ -120,8 +121,22 @@ class AuthApiService extends GetxService {
         'referralCode': referralCode,
       if (phone != null && phone.isNotEmpty) 'phone': phone,
       if (role != null && role.isNotEmpty) 'role': role,
+      if (profilePic != null && profilePic.isNotEmpty) 'profilePic': profilePic,
     };
-    final response = await _client.put(ApiConstants.me, data: payload);
+    final response = await _client.put(ApiConstants.authProfile, data: payload);
+    _persistUserIfPresent(response.data);
+    return response;
+  }
+
+  /// POST /api/v1/auth/profile-pic
+  Future<Response<dynamic>> uploadProfilePic({required String filePath}) async {
+    final formData = FormData.fromMap({
+      'image': await MultipartFile.fromFile(filePath),
+    });
+    final response = await _client.post(
+      ApiConstants.authProfilePic,
+      data: formData,
+    );
     _persistUserIfPresent(response.data);
     return response;
   }

@@ -1,7 +1,4 @@
-/// API base URLs and endpoint paths for Discount App.
-///
-/// Admin endpoints (`/api/v1/admin/*` and `/api/v1/notifications/broadcast`)
-/// are intentionally excluded from this client application.
+
 class ApiConstants {
   ApiConstants._();
 
@@ -28,6 +25,8 @@ class ApiConstants {
   static const String register = '$apiPrefix/auth/register';
   static const String login = '$apiPrefix/auth/login';
   static const String me = '$apiPrefix/auth/me';
+  static const String authProfile = '$apiPrefix/auth/profile';
+  static const String authProfilePic = '$apiPrefix/auth/profile-pic';
 
   // ---------------------------------------------------------------------------
   // Module 07: Geo-Shopping & Nearby Store Discovery
@@ -103,6 +102,11 @@ class ApiConstants {
   // Module 16: Merchant Analytics & Delivery Dispatch
   // ---------------------------------------------------------------------------
   static const String merchantAnalytics = '$apiPrefix/stores/merchant/analytics';
+  static const String merchantMyStore = '$apiPrefix/stores/merchant/my-store';
+  static const String merchantUploadStoreImage =
+      '$apiPrefix/stores/merchant/upload-image';
+  static String storeUploadImage(String storeId) =>
+      '$apiPrefix/stores/$storeId/upload-image';
   static const String storeSubscription = '$apiPrefix/stores/subscription';
   static String billDeliveryStatus(String billId) =>
       '$apiPrefix/bills/$billId/delivery-status';
@@ -134,6 +138,8 @@ class ApiConstants {
   // Module 21: In-App Notifications & Push (FCM) Device Tokens
   // ---------------------------------------------------------------------------
   static const String notifications = '$apiPrefix/notifications';
+  static String notificationById(String id) => '$apiPrefix/notifications/$id';
+  static const String notificationsClearAll = '$apiPrefix/notifications/clear-all';
   static String notificationRead(String id) => '$apiPrefix/notifications/$id/read';
   static const String notificationsReadAll = '$apiPrefix/notifications/read-all';
   static const String notificationsTest = '$apiPrefix/notifications/test';
@@ -141,8 +147,5 @@ class ApiConstants {
       '$apiPrefix/notifications/register-token';
   static const String notificationsUnregisterToken =
       '$apiPrefix/notifications/unregister-token';
-
-  /// Fallback Razorpay test Key ID used only if `/payments/config` is unreachable.
-  /// Key secret is strictly server-side and never stored in the mobile client.
   static const String razorpayFallbackTestKeyId = 'rzp_test_UCEAdHwJSiapIv';
 }
