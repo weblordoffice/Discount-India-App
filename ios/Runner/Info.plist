@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Appdiscount</string>
+	<string>Discount India</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>appdiscount</string>
+	<string>discountindia</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -49,6 +49,32 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Discount India uses the camera to scan store QR codes, customer QR codes, and product barcodes.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Discount India uses your location to discover nearby stores, local deals, and delivery availability.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Discount India uses your location to show nearby stores and support live delivery tracking.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Discount India accesses your photo library so you can upload store or profile photos and attach bill receipts.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Discount India saves downloaded store QR codes and digital receipts to your photo library.</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>https</string>
+		<string>http</string>
+		<string>tel</string>
+		<string>mailto</string>
+		<string>upi</string>
+		<string>tez</string>
+		<string>phonepe</string>
+		<string>paytmmp</string>
+		<string>bhim</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

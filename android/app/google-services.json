@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1066348812885",
+    "project_id": "discount-d1c5f",
+    "storage_bucket": "discount-d1c5f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1066348812885:android:96d4d0314b6895441a12dc",
+        "android_client_info": {
+          "package_name": "com.discountindia.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeJ4fUZC0QNAOS-ImzlUsKP9yRbweRNXM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1066348812885:android:1defb1bd2be0525d1a12dc",
+        "android_client_info": {
+          "package_name": "com.example.discountindia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeJ4fUZC0QNAOS-ImzlUsKP9yRbweRNXM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
